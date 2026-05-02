@@ -11,8 +11,6 @@
     --surface: #161922;
     --border: #252a36;
     --accent: #e8c97a;
-    --accent2: #7ab8e8;
-    --accent3: #7ae8b4;
     --text: #e8e4d9;
     --muted: #6b7080;
     --danger: #e87a7a;
@@ -28,7 +26,6 @@
     padding: 40px 20px;
   }
 
-  /* subtle grid bg */
   body::before {
     content: '';
     position: fixed;
@@ -42,341 +39,139 @@
     z-index: 0;
   }
 
-  .container {
-    position: relative;
-    z-index: 1;
-    max-width: 960px;
-    margin: 0 auto;
-  }
+  .container { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
 
-  header {
-    margin-bottom: 40px;
-  }
-
+  header { margin-bottom: 40px; }
   header .label {
-    font-size: 11px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px;
   }
-
   header h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 5vw, 48px);
-    font-weight: 900;
-    line-height: 1.1;
-    color: var(--text);
+    font-size: clamp(28px, 5vw, 48px); font-weight: 900;
+    line-height: 1.1; color: var(--text);
   }
+  header p { margin-top: 12px; font-size: 13px; color: var(--muted); max-width: 520px; line-height: 1.6; }
 
-  header p {
-    margin-top: 12px;
-    font-size: 13px;
-    color: var(--muted);
-    max-width: 520px;
-    line-height: 1.6;
-  }
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
 
-  .grid {
-    display: grid;
-    grid-template-columns: 340px 1fr;
-    gap: 24px;
-    align-items: start;
-  }
-
-  @media (max-width: 700px) {
-    .grid { grid-template-columns: 1fr; }
-  }
-
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
-  }
-
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
   .panel-title {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 20px;
-    padding-bottom: 12px;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px; padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
   }
 
-  /* Scenario cards */
-  .scenarios {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .scenario-card {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
+  .scenarios { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+  .scenario-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .scenario-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
+    display: flex; align-items: center; padding: 10px 14px;
     background: rgba(255,255,255,0.03);
-    cursor: pointer;
   }
-
-  .scenario-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 10px;
-    flex-shrink: 0;
-  }
-
+  .scenario-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; flex-shrink: 0; }
   .scenario-name-input {
-    background: transparent;
-    border: none;
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    flex: 1;
-    cursor: text;
+    background: transparent; border: none; color: var(--text);
+    font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; flex: 1;
   }
-
   .scenario-name-input:focus { outline: none; }
-
   .remove-btn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 16px;
-    padding: 0 4px;
-    line-height: 1;
-    transition: color 0.15s;
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 18px; padding: 0 4px; line-height: 1; transition: color 0.15s;
   }
   .remove-btn:hover { color: var(--danger); }
+  .scenario-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 
-  .scenario-body {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  label {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
 
   input[type="number"], input[type="text"] {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
-    font-size: 14px;
-    padding: 8px 10px;
-    width: 100%;
-    transition: border-color 0.15s;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+    color: var(--text); font-family: 'DM Mono', monospace; font-size: 14px;
+    padding: 8px 10px; width: 100%; transition: border-color 0.15s;
   }
-
-  input[type="number"]:focus, input[type="text"]:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
+  input[type="number"]:focus, input[type="text"]:focus { outline: none; border-color: var(--accent); }
 
   .input-prefix {
-    display: flex;
-    align-items: center;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-    transition: border-color 0.15s;
+    display: flex; align-items: center; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
   }
   .input-prefix:focus-within { border-color: var(--accent); }
-
   .prefix-sym {
-    padding: 8px 10px;
-    color: var(--muted);
-    font-size: 13px;
-    border-right: 1px solid var(--border);
-    background: rgba(255,255,255,0.03);
+    padding: 8px 10px; color: var(--muted); font-size: 13px;
+    border-right: 1px solid var(--border); background: rgba(255,255,255,0.03);
   }
-
-  .input-prefix input {
-    border: none;
-    background: transparent;
-    border-radius: 0;
-  }
+  .input-prefix input { border: none; background: transparent; border-radius: 0; }
   .input-prefix input:focus { border: none; outline: none; }
 
   .add-btn {
-    width: 100%;
-    padding: 10px;
-    background: transparent;
-    border: 1px dashed var(--border);
-    border-radius: 6px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    cursor: pointer;
-    transition: all 0.2s;
+    width: 100%; padding: 10px; background: transparent;
+    border: 1px dashed var(--border); border-radius: 6px; color: var(--muted);
+    font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em;
+    cursor: pointer; transition: all 0.2s;
   }
-  .add-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(232, 201, 122, 0.04);
-  }
+  .add-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(232,201,122,0.04); }
 
-  /* Global settings */
-  .settings-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .chart-panel { display: flex; flex-direction: column; gap: 20px; }
+  canvas { width: 100%; border-radius: 4px; }
 
-  /* Chart area */
-  .chart-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  canvas {
-    width: 100%;
-    border-radius: 4px;
-  }
-
-  /* Stats row */
-  .stats-row {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
+  .stats-row { display: flex; flex-direction: column; gap: 10px; }
   .stat-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 14px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; font-size: 12px;
   }
+  .stat-label { color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .stat-values { display: flex; gap: 20px; }
+  .stat-val { text-align: right; }
+  .stat-val-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .stat-val-num { font-size: 13px; font-weight: 500; }
 
-  .stat-label {
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .stat-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .stat-values {
-    display: flex;
-    gap: 20px;
-  }
-
-  .stat-val {
-    text-align: right;
-  }
-
-  .stat-val-label {
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 2px;
-  }
-
-  .stat-val-num {
-    font-size: 13px;
-    font-weight: 500;
-  }
-
-  /* Breakeven highlight */
   .breakeven-box {
-    padding: 16px;
-    background: rgba(232, 201, 122, 0.06);
-    border: 1px solid rgba(232, 201, 122, 0.25);
-    border-radius: 6px;
-    font-size: 12px;
+    padding: 16px; background: rgba(232,201,122,0.06);
+    border: 1px solid rgba(232,201,122,0.25); border-radius: 6px; font-size: 12px;
   }
-
   .breakeven-box .be-title {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px;
   }
-
-  .breakeven-pairs {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .be-pair {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
+  .breakeven-pairs { display: flex; flex-direction: column; gap: 6px; }
+  .be-pair { display: flex; justify-content: space-between; align-items: center; }
   .be-pair span { color: var(--muted); }
   .be-pair strong { color: var(--text); }
 
-  /* No data */
-  .no-data {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 200px;
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 0.1em;
+  .share-bar {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px; padding: 12px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
   }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 16px 0;
+  .share-label {
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
   }
+  .url-display {
+    flex: 1; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 4px; padding: 7px 10px; font-size: 11px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    cursor: default; letter-spacing: 0;
+  }
+  .copy-btn {
+    flex-shrink: 0; padding: 7px 16px; background: var(--accent); color: var(--bg);
+    border: none; border-radius: 4px; font-family: 'DM Mono', monospace;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .copy-btn:hover { background: #f0d88a; }
+  .copy-btn.copied { background: #7ae8b4; color: #0d1a12; }
 
-  /* Hover tooltip */
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+
   #tooltip {
-    position: fixed;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px 14px;
-    font-size: 11px;
-    pointer-events: none;
-    display: none;
-    z-index: 100;
-    min-width: 160px;
+    position: fixed; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 14px; font-size: 11px;
+    pointer-events: none; display: none; z-index: 100; min-width: 160px;
   }
   #tooltip .tt-year { color: var(--accent); margin-bottom: 6px; font-size: 10px; letter-spacing: 0.1em; }
   #tooltip .tt-row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 3px; color: var(--muted); }
@@ -388,22 +183,27 @@
   <header>
     <div class="label">Retirement Planning Tool</div>
     <h1>Social Security<br>Break-Even Calculator</h1>
-    <p>Compare taking benefits early (lower monthly amount, more months) vs. waiting (higher monthly amount, fewer months). Find the age where delayed benefits finally overtake early benefits.</p>
+    <p>Compare taking benefits early (lower monthly, more months) vs. waiting (higher monthly, fewer months). Find the age where the delayed benefit finally overtakes the early one.</p>
   </header>
 
+  <div class="share-bar">
+    <div class="share-label">Share this scenario</div>
+    <div class="url-display" id="urlDisplay">—</div>
+    <button class="copy-btn" id="copyBtn">Copy Link</button>
+  </div>
+
   <div class="grid">
-    <!-- Left: controls -->
     <div>
       <div class="panel" style="margin-bottom:16px">
         <div class="panel-title">Global Settings</div>
         <div class="settings-grid">
           <div class="field">
-            <label>Start Age</label>
-            <input type="number" id="startAge" value="62" min="60" max="75" step="1">
+            <label>Chart From Age</label>
+            <input type="number" id="startAge" value="62" min="55" max="75" step="1">
           </div>
           <div class="field">
-            <label>End Age</label>
-            <input type="number" id="endAge" value="90" min="70" max="100" step="1">
+            <label>Chart To Age</label>
+            <input type="number" id="endAge" value="90" min="70" max="105" step="1">
           </div>
         </div>
       </div>
@@ -415,7 +215,6 @@
       </div>
     </div>
 
-    <!-- Right: chart + stats -->
     <div class="chart-panel">
       <div class="panel">
         <div class="panel-title">Cumulative Benefits Over Time</div>
@@ -435,254 +234,239 @@
 <div id="tooltip"></div>
 
 <script>
-const COLORS = ['#e8c97a','#7ab8e8','#7ae8b4','#e87ab8','#e8a07a','#a07ae8'];
+const COLORS = ['#e8c97a', '#7ab8e8', '#7ae8b4', '#e87ab8', '#e8a07a', '#a07ae8'];
 
 let scenarios = [
-  { id: 1, name: 'Age 62 (Early)', startAge: 62, monthly: 1400 },
-  { id: 2, name: 'Age 67 (Full)',   startAge: 67, monthly: 2000 },
-  { id: 3, name: 'Age 70 (Delayed)',startAge: 70, monthly: 2480 },
+  { id: 1, name: 'Age 62 (Early)',    startAge: 62, monthly: 1400 },
+  { id: 2, name: 'Age 67 (Full)',     startAge: 67, monthly: 2000 },
+  { id: 3, name: 'Age 70 (Delayed)',  startAge: 70, monthly: 2480 },
 ];
 let nextId = 4;
 
 function getGlobal() {
   return {
     startAge: parseInt(document.getElementById('startAge').value) || 62,
-    endAge: parseInt(document.getElementById('endAge').value) || 90,
+    endAge:   parseInt(document.getElementById('endAge').value)   || 90,
   };
 }
 
-// ---- Render scenario cards ----
+function formatK(n) {
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(0) + 'k';
+  return Math.round(n);
+}
+
+function formatDollar(n) {
+  return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+}
+
 function renderScenarios() {
   const list = document.getElementById('scenarioList');
   list.innerHTML = '';
-  scenarios.forEach((sc, i) => {
-    const color = COLORS[i % COLORS.length];
-    const card = document.createElement('div');
+
+  scenarios.forEach(function(sc, i) {
+    var color = COLORS[i % COLORS.length];
+    var card  = document.createElement('div');
     card.className = 'scenario-card';
-    card.innerHTML = `
-      <div class="scenario-header">
-        <div class="scenario-dot" style="background:${color}"></div>
-        <input class="scenario-name-input" type="text" value="${sc.name}" data-id="${sc.id}" data-field="name">
-        ${scenarios.length > 1 ? `<button class="remove-btn" data-id="${sc.id}">×</button>` : ''}
-      </div>
-      <div class="scenario-body">
-        <div class="field">
-          <label>Start Collecting (Age)</label>
-          <input type="number" value="${sc.startAge}" min="60" max="80" step="1" data-id="${sc.id}" data-field="startAge">
-        </div>
-        <div class="field">
-          <label>Monthly Benefit</label>
-          <div class="input-prefix">
-            <span class="prefix-sym">$</span>
-            <input type="number" value="${sc.monthly}" min="0" step="10" data-id="${sc.id}" data-field="monthly">
-          </div>
-        </div>
-      </div>
-    `;
+    card.innerHTML =
+      '<div class="scenario-header">' +
+        '<div class="scenario-dot" style="background:' + color + '"></div>' +
+        '<input class="scenario-name-input" type="text" value="' + sc.name + '" data-id="' + sc.id + '" data-field="name">' +
+        (scenarios.length > 1 ? '<button class="remove-btn" data-id="' + sc.id + '">\xd7</button>' : '') +
+      '</div>' +
+      '<div class="scenario-body">' +
+        '<div class="field">' +
+          '<label>Start Collecting (Age)</label>' +
+          '<input type="number" value="' + sc.startAge + '" min="60" max="80" step="1" data-id="' + sc.id + '" data-field="startAge">' +
+        '</div>' +
+        '<div class="field">' +
+          '<label>Monthly Benefit</label>' +
+          '<div class="input-prefix">' +
+            '<span class="prefix-sym">$</span>' +
+            '<input type="number" value="' + sc.monthly + '" min="0" step="10" data-id="' + sc.id + '" data-field="monthly">' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     list.appendChild(card);
   });
 
-  // Bind events
-  list.querySelectorAll('input[data-field]').forEach(inp => {
-    inp.addEventListener('input', e => {
-      const id = parseInt(e.target.dataset.id);
-      const field = e.target.dataset.field;
-      const sc = scenarios.find(s => s.id === id);
+  list.querySelectorAll('input[data-field]').forEach(function(inp) {
+    inp.addEventListener('input', function(e) {
+      var id    = parseInt(e.target.dataset.id);
+      var field = e.target.dataset.field;
+      var sc    = scenarios.find(function(s) { return s.id === id; });
       if (!sc) return;
       sc[field] = field === 'name' ? e.target.value : (parseFloat(e.target.value) || 0);
       updateChart();
+      updateShareBar();
     });
   });
 
-  list.querySelectorAll('.remove-btn').forEach(btn => {
-    btn.addEventListener('click', e => {
-      const id = parseInt(e.target.dataset.id);
-      scenarios = scenarios.filter(s => s.id !== id);
+  list.querySelectorAll('.remove-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      var id = parseInt(e.target.dataset.id);
+      scenarios = scenarios.filter(function(s) { return s.id !== id; });
       renderScenarios();
       updateChart();
+      updateShareBar();
     });
   });
 }
 
-// ---- Compute cumulative data ----
 function computeData() {
-  const { startAge, endAge } = getGlobal();
-  const ages = [];
-  for (let a = startAge; a <= endAge; a += 1) ages.push(a);
+  var g    = getGlobal();
+  var ages = [];
+  for (var a = g.startAge; a <= g.endAge; a++) ages.push(a);
 
-  const series = scenarios.map(sc => {
-    const cumulative = ages.map(age => {
-      if (age < sc.startAge) return 0;
-      const months = (age - sc.startAge) * 12;
-      return months * sc.monthly;
-    });
-    return { sc, cumulative };
+  var series = scenarios.map(function(sc) {
+    return {
+      sc: sc,
+      cumulative: ages.map(function(age) {
+        if (age < sc.startAge) return 0;
+        return (age - sc.startAge) * 12 * sc.monthly;
+      }),
+    };
   });
 
-  return { ages, series };
+  return { ages: ages, series: series };
 }
 
-// ---- Break-even calc (pairs) ----
 function computeBreakevens(ages, series) {
-  const results = [];
-  for (let a = 0; a < series.length; a++) {
-    for (let b = a + 1; b < series.length; b++) {
-      const sa = series[a], sb = series[b];
-      // find where they cross
-      let crossAge = null;
-      for (let i = 1; i < ages.length; i++) {
-        const prevDiff = sa.cumulative[i-1] - sb.cumulative[i-1];
-        const currDiff = sa.cumulative[i] - sb.cumulative[i];
-        if (prevDiff !== 0 && Math.sign(prevDiff) !== Math.sign(currDiff)) {
-          // linear interpolation
-          const frac = Math.abs(prevDiff) / (Math.abs(prevDiff) + Math.abs(currDiff));
-          crossAge = ages[i-1] + frac;
+  var results = [];
+  for (var a = 0; a < series.length; a++) {
+    for (var b = a + 1; b < series.length; b++) {
+      var sa = series[a], sb = series[b];
+      var crossAge = null;
+      for (var i = 1; i < ages.length; i++) {
+        var prevDiff = sa.cumulative[i - 1] - sb.cumulative[i - 1];
+        var currDiff = sa.cumulative[i]     - sb.cumulative[i];
+        if (prevDiff !== 0 && (prevDiff > 0) !== (currDiff > 0)) {
+          var frac = Math.abs(prevDiff) / (Math.abs(prevDiff) + Math.abs(currDiff));
+          crossAge = ages[i - 1] + frac;
           break;
         }
       }
-      results.push({ nameA: sa.sc.name, nameB: sb.sc.name, crossAge });
+      results.push({ nameA: sa.sc.name, nameB: sb.sc.name, crossAge: crossAge });
     }
   }
   return results;
 }
 
-// ---- Draw canvas chart ----
-let animFrame = null;
-
 function updateChart() {
-  const canvas = document.getElementById('chart');
-  const ctx = canvas.getContext('2d');
-  const { startAge, endAge } = getGlobal();
-  const { ages, series } = computeData();
+  var canvas = document.getElementById('chart');
+  var ctx    = canvas.getContext('2d');
+  var g      = getGlobal();
+  var data   = computeData();
+  var ages   = data.ages;
+  var series = data.series;
 
-  // Retina
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  const W = canvas.offsetWidth;
-  const H = 320;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  canvas.style.width = W + 'px';
+  var dpr = window.devicePixelRatio || 1;
+  var W   = canvas.offsetWidth;
+  var H   = 320;
+  canvas.width        = W * dpr;
+  canvas.height       = H * dpr;
+  canvas.style.width  = W + 'px';
   canvas.style.height = H + 'px';
   ctx.scale(dpr, dpr);
 
-  const pad = { top: 20, right: 20, bottom: 40, left: 72 };
-  const cw = W - pad.left - pad.right;
-  const ch = H - pad.top - pad.bottom;
+  var pad = { top: 20, right: 20, bottom: 40, left: 72 };
+  var cw  = W - pad.left - pad.right;
+  var ch  = H - pad.top  - pad.bottom;
 
   ctx.clearRect(0, 0, W, H);
-
   if (ages.length < 2 || series.length === 0) return;
 
-  const maxVal = Math.max(...series.flatMap(s => s.cumulative));
+  var allVals = [];
+  series.forEach(function(s) { s.cumulative.forEach(function(v) { allVals.push(v); }); });
+  var maxVal = Math.max.apply(null, allVals);
   if (maxVal === 0) return;
 
-  function xp(age) { return pad.left + ((age - ages[0]) / (ages[ages.length-1] - ages[0])) * cw; }
+  function xp(age) { return pad.left + ((age - ages[0]) / (ages[ages.length - 1] - ages[0])) * cw; }
   function yp(val) { return pad.top + ch - (val / maxVal) * ch; }
 
-  // Grid lines
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  ctx.lineWidth = 1;
-  const yTicks = 5;
-  for (let i = 0; i <= yTicks; i++) {
-    const val = (maxVal / yTicks) * i;
-    const y = yp(val);
-    ctx.beginPath();
-    ctx.moveTo(pad.left, y);
-    ctx.lineTo(pad.left + cw, y);
-    ctx.stroke();
-    // Y label
-    ctx.fillStyle = 'rgba(107,112,128,0.8)';
-    ctx.font = '10px DM Mono';
-    ctx.textAlign = 'right';
-    ctx.fillText('$' + formatK(val), pad.left - 8, y + 4);
+  // Grid
+  for (var gi = 0; gi <= 5; gi++) {
+    var gval = (maxVal / 5) * gi;
+    var gy   = yp(gval);
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth   = 1;
+    ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + cw, gy); ctx.stroke();
+    ctx.fillStyle  = 'rgba(107,112,128,0.8)';
+    ctx.font       = '10px DM Mono';
+    ctx.textAlign  = 'right';
+    ctx.fillText('$' + formatK(gval), pad.left - 8, gy + 4);
   }
 
-  // X axis labels
+  // X labels
   ctx.fillStyle = 'rgba(107,112,128,0.8)';
-  ctx.font = '10px DM Mono';
+  ctx.font      = '10px DM Mono';
   ctx.textAlign = 'center';
-  const step = Math.ceil((endAge - startAge) / 8);
-  for (let age = startAge; age <= endAge; age += step) {
-    ctx.fillText(age, xp(age), H - pad.bottom + 16);
+  var step = Math.ceil((g.endAge - g.startAge) / 8);
+  for (var xa = g.startAge; xa <= g.endAge; xa += step) {
+    ctx.fillText(xa, xp(xa), H - pad.bottom + 16);
   }
   ctx.fillText('Age', pad.left + cw / 2, H - 4);
 
-  // Break-even vertical lines
-  const breakevens = computeBreakevens(ages, series);
-  breakevens.forEach(be => {
+  // Breakeven dashed lines
+  var breakevens = computeBreakevens(ages, series);
+  breakevens.forEach(function(be) {
     if (!be.crossAge) return;
-    const x = xp(be.crossAge);
+    var bx = xp(be.crossAge);
     ctx.save();
     ctx.strokeStyle = 'rgba(232,201,122,0.25)';
-    ctx.lineWidth = 1;
+    ctx.lineWidth   = 1;
     ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x, pad.top);
-    ctx.lineTo(x, pad.top + ch);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx, pad.top); ctx.lineTo(bx, pad.top + ch); ctx.stroke();
     ctx.restore();
   });
 
-  // Lines
-  series.forEach((s, i) => {
-    const color = COLORS[i % COLORS.length];
+  // Series lines
+  series.forEach(function(s, i) {
+    var color = COLORS[i % COLORS.length];
     ctx.beginPath();
     ctx.strokeStyle = color;
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = 'round';
-    ages.forEach((age, j) => {
-      const x = xp(age), y = yp(s.cumulative[j]);
-      j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    ctx.lineWidth   = 2.5;
+    ctx.lineJoin    = 'round';
+    ages.forEach(function(age, j) {
+      var x = xp(age), y = yp(s.cumulative[j]);
+      if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.stroke();
 
-    // Start dot
-    const startIdx = ages.findIndex(a => a >= s.sc.startAge);
-    if (startIdx >= 0) {
+    var si = -1;
+    for (var k = 0; k < ages.length; k++) { if (ages[k] >= s.sc.startAge) { si = k; break; } }
+    if (si >= 0) {
       ctx.beginPath();
-      ctx.arc(xp(ages[startIdx]), yp(s.cumulative[startIdx]), 4, 0, Math.PI*2);
+      ctx.arc(xp(ages[si]), yp(s.cumulative[si]), 4, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.fill();
     }
   });
 
-  // Render breakevens + stats
-  renderBreakevens(breakevens, series, maxVal, ages);
+  renderBreakevens(breakevens);
   renderStats(series, ages);
 
-  // Mouse hover
-  canvas.onmousemove = (e) => {
-    const bRect = canvas.getBoundingClientRect();
-    const mx = e.clientX - bRect.left;
-    const age = ages[0] + ((mx - pad.left) / cw) * (ages[ages.length-1] - ages[0]);
-    const clampedAge = Math.max(ages[0], Math.min(ages[ages.length-1], age));
-    const idx = Math.round((clampedAge - ages[0]));
-    if (idx < 0 || idx >= ages.length) { hideTip(); return; }
+  canvas.onmousemove = function(e) {
+    var r   = canvas.getBoundingClientRect();
+    var mx  = e.clientX - r.left;
+    var age = ages[0] + ((mx - pad.left) / cw) * (ages[ages.length - 1] - ages[0]);
+    var idx = Math.round(Math.max(0, Math.min(ages.length - 1, age - ages[0])));
     showTip(e.clientX, e.clientY, ages[idx], series, idx);
   };
   canvas.onmouseleave = hideTip;
 }
 
-function formatK(n) {
-  if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
-  if (n >= 1e3) return (n/1e3).toFixed(0) + 'k';
-  return Math.round(n);
-}
-
-function formatDollar(n) {
-  return '$' + n.toLocaleString('en-US', {maximumFractionDigits:0});
-}
-
 function showTip(cx, cy, age, series, idx) {
-  const tip = document.getElementById('tooltip');
+  var tip = document.getElementById('tooltip');
   tip.style.display = 'block';
-  tip.style.left = (cx + 16) + 'px';
-  tip.style.top = (cy - 10) + 'px';
-  let html = `<div class="tt-year">AGE ${age.toFixed(0)}</div>`;
-  series.forEach((s, i) => {
-    const color = COLORS[i % COLORS.length];
-    html += `<div class="tt-row"><span style="color:${color}">${s.sc.name.substring(0,18)}</span><span>${formatDollar(s.cumulative[idx])}</span></div>`;
+  tip.style.left    = (cx + 16) + 'px';
+  tip.style.top     = (cy - 10) + 'px';
+  var html = '<div class="tt-year">AGE ' + age + '</div>';
+  series.forEach(function(s, i) {
+    var color = COLORS[i % COLORS.length];
+    html += '<div class="tt-row"><span style="color:' + color + '">' +
+      s.sc.name.substring(0, 18) + '</span><span>' +
+      formatDollar(s.cumulative[idx]) + '</span></div>';
   });
   tip.innerHTML = html;
 }
@@ -691,73 +475,145 @@ function hideTip() {
   document.getElementById('tooltip').style.display = 'none';
 }
 
-function renderBreakevens(breakevens, series, maxVal, ages) {
-  const box = document.getElementById('breakevenBox');
-  if (breakevens.length === 0) { box.innerHTML = ''; return; }
-
-  let html = `<div class="breakeven-box"><div class="be-title">Break-Even Points</div><div class="breakeven-pairs">`;
-  breakevens.forEach(be => {
+function renderBreakevens(breakevens) {
+  var box = document.getElementById('breakevenBox');
+  if (!breakevens.length) { box.innerHTML = ''; return; }
+  var html = '<div class="breakeven-box"><div class="be-title">Break-Even Points</div><div class="breakeven-pairs">';
+  breakevens.forEach(function(be) {
     if (be.crossAge) {
-      const yr = Math.floor(be.crossAge);
-      const mo = Math.round((be.crossAge - yr) * 12);
-      html += `<div class="be-pair"><span>${be.nameA} vs ${be.nameB}</span><strong>Age ${yr}${mo > 0 ? ` + ${mo}mo` : ''}</strong></div>`;
+      var yr = Math.floor(be.crossAge);
+      var mo = Math.round((be.crossAge - yr) * 12);
+      html += '<div class="be-pair"><span>' + be.nameA + ' vs ' + be.nameB + '</span>' +
+              '<strong>Age ' + yr + (mo > 0 ? ' + ' + mo + 'mo' : '') + '</strong></div>';
     } else {
-      html += `<div class="be-pair"><span>${be.nameA} vs ${be.nameB}</span><strong style="color:var(--muted)">No cross in range</strong></div>`;
+      html += '<div class="be-pair"><span>' + be.nameA + ' vs ' + be.nameB + '</span>' +
+              '<strong style="color:var(--muted)">No crossover in range</strong></div>';
     }
   });
-  html += `</div></div>`;
+  html += '</div></div>';
   box.innerHTML = html;
 }
 
 function renderStats(series, ages) {
-  const row = document.getElementById('statsRow');
-  const lastIdx = ages.length - 1;
-  let html = '';
-  series.forEach((s, i) => {
-    const color = COLORS[i % COLORS.length];
-    const total = s.cumulative[lastIdx];
-    html += `
-      <div class="stat-row">
-        <div class="stat-label">
-          <div class="stat-dot" style="background:${color}"></div>
-          ${s.sc.name}
-        </div>
-        <div class="stat-values">
-          <div class="stat-val">
-            <div class="stat-val-label">Monthly</div>
-            <div class="stat-val-num" style="color:${color}">${formatDollar(s.sc.monthly)}</div>
-          </div>
-          <div class="stat-val">
-            <div class="stat-val-label">Total by ${ages[lastIdx]}</div>
-            <div class="stat-val-num">${formatDollar(total)}</div>
-          </div>
-        </div>
-      </div>`;
+  var row     = document.getElementById('statsRow');
+  var lastIdx = ages.length - 1;
+  var html    = '';
+  series.forEach(function(s, i) {
+    var color = COLORS[i % COLORS.length];
+    html +=
+      '<div class="stat-row">' +
+        '<div class="stat-label">' +
+          '<div class="stat-dot" style="background:' + color + '"></div>' +
+          s.sc.name +
+        '</div>' +
+        '<div class="stat-values">' +
+          '<div class="stat-val">' +
+            '<div class="stat-val-label">Monthly</div>' +
+            '<div class="stat-val-num" style="color:' + color + '">' + formatDollar(s.sc.monthly) + '</div>' +
+          '</div>' +
+          '<div class="stat-val">' +
+            '<div class="stat-val-label">Total by ' + ages[lastIdx] + '</div>' +
+            '<div class="stat-val-num">' + formatDollar(s.cumulative[lastIdx]) + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
   });
   row.innerHTML = html;
 }
 
-// ---- Wire up global inputs ----
-['startAge','endAge'].forEach(id => {
-  document.getElementById(id).addEventListener('input', updateChart);
+// ---- Share URL (encode state into ?d= param, no history API) ----
+
+function encodeState() {
+  var g = getGlobal();
+  var state = {
+    sa: g.startAge,
+    ea: g.endAge,
+    sc: scenarios.map(function(s) { return { n: s.name, a: s.startAge, m: s.monthly }; })
+  };
+  try { return btoa(encodeURIComponent(JSON.stringify(state))); } catch(e) { return ''; }
+}
+
+function buildShareURL() {
+  var encoded = encodeState();
+  if (!encoded) return window.location.href;
+  // Build URL without calling any history API
+  var base = window.location.href.split('?')[0];
+  return base + '?d=' + encoded;
+}
+
+function updateShareBar() {
+  var url = buildShareURL();
+  var el  = document.getElementById('urlDisplay');
+  if (el) el.textContent = url;
+}
+
+function loadFromURL() {
+  try {
+    var params  = new URLSearchParams(window.location.search);
+    var encoded = params.get('d');
+    if (!encoded) return;
+    var state = JSON.parse(decodeURIComponent(atob(encoded)));
+    if (!state) return;
+    if (state.sa) document.getElementById('startAge').value = state.sa;
+    if (state.ea) document.getElementById('endAge').value   = state.ea;
+    if (Array.isArray(state.sc) && state.sc.length) {
+      scenarios = state.sc.map(function(s, i) {
+        return { id: i + 1, name: s.n || ('Scenario ' + (i+1)), startAge: s.a || 62, monthly: s.m || 1400 };
+      });
+      nextId = scenarios.length + 1;
+    }
+  } catch(e) { /* malformed param, ignore */ }
+}
+
+document.getElementById('copyBtn').addEventListener('click', function() {
+  var url = buildShareURL();
+  var btn = document.getElementById('copyBtn');
+  function markCopied() {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = 'Copy Link'; btn.classList.remove('copied'); }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(markCopied).catch(function() {
+      fallbackCopy(url, markCopied);
+    });
+  } else {
+    fallbackCopy(url, markCopied);
+  }
 });
 
-document.getElementById('addScenario').addEventListener('click', () => {
-  const last = scenarios[scenarios.length - 1];
+function fallbackCopy(text, cb) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); cb(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+document.getElementById('startAge').addEventListener('input', function() { updateChart(); updateShareBar(); });
+document.getElementById('endAge').addEventListener('input', function() { updateChart(); updateShareBar(); });
+
+document.getElementById('addScenario').addEventListener('click', function() {
+  var last = scenarios[scenarios.length - 1];
   scenarios.push({
-    id: nextId++,
-    name: `Scenario ${scenarios.length + 1}`,
-    startAge: Math.min((last?.startAge || 62) + 2, 70),
-    monthly: (last?.monthly || 1400) + 300,
+    id:       nextId++,
+    name:     'Scenario ' + (scenarios.length + 1),
+    startAge: Math.min((last ? last.startAge : 62) + 2, 70),
+    monthly:  (last ? last.monthly : 1400) + 300,
   });
   renderScenarios();
   updateChart();
+  updateShareBar();
 });
 
-// ---- Init ----
+window.addEventListener('resize', updateChart);
+
+loadFromURL();
 renderScenarios();
 updateChart();
-window.addEventListener('resize', updateChart);
+updateShareBar();
 </script>
 </body>
 </html>
